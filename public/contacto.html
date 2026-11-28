@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ponte en contacto con Tejidos Mágicos para cotizaciones y pedidos personalizados.">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Contacto | Tejidos Mágicos</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo">
+        <span class="logo-icon">🧶</span>
+        <h1>Tejidos Mágicos</h1>
+      </div>
+      <p class="tagline">Peluches a crochet y amigurumis hechos a mano con amor y dedicación</p>
+    </div>
+
+    <button class="menu-toggle" aria-label="Abrir menú de navegación">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="informacion.html">Información</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html" class="active">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Ponte en Contacto</h2>
+      <p>¿Tienes alguna consulta o deseas solicitar un pedido personalizado? Llena el siguiente formulario.</p>
+
+      <form action="#" method="post" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre completo:</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. María Pérez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico:</label>
+          <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="producto">Producto de interés:</label>
+          <select id="producto" name="producto" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="abejitas">Abejitas Dúo</option>
+            <option value="conejito">Conejito Tierno</option>
+            <option value="dino">Dino Amarillo</option>
+            <option value="zorrito">Zorrito Bosque</option>
+            <option value="perrito">Perrito Blanco</option>
+            <option value="osito-morado">Osito Morado</option>
+            <option value="osito-sol">Osito Sol</option>
+            <option value="snoopy">Dúo Snoopy</option>
+            <option value="personalizado">Pedido Personalizado (Otro)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grupo-especificar" style="display: none;">
+          <label for="especificacion">Especifique su pedido personalizado:</label>
+          <input type="text" id="especificacion" name="especificacion" placeholder="Ej. Peluche especial">
+        </div>
+
+        <fieldset>
+          <legend>¿Es un pedido para regalo?</legend>
+          <div class="radio-group">
+            <label><input type="radio" name="regalo" value="Sí"> Sí</label>
+            <label><input type="radio" name="regalo" value="No" checked> No</label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="mensaje">Detalles del mensaje / especificaciones:</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí los detalles..." required></textarea>
+        </div>
+
+        <button type="submit">Enviar Mensaje</button>
+        <p id="form-mensaje"></p>
+      </form>
+
+      <div class="contact-info">
+        <div class="contact-item"><strong>📍 Ubicación:</strong> Ciudad de Panamá, Panamá</div>
+        <div class="contact-item"><strong>📱 WhatsApp:</strong> +507 6000-0000</div>
+        <div class="contact-item"><strong>✉️ Correo:</strong> pedidos@tejidosmagicos.com</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Tejidos Mágicos. Todos los derechos reservados.</p>
+      <p>Contacto: pedidos@tejidosmagicos.com | WhatsApp: +507 6000-0000</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/jquery.js" defer></script>
+</body>
+</html>

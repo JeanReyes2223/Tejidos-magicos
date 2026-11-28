@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Información detallada sobre nuestros productos y catálogo interactivo con carrito de compras.">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Información y Catálogo | Tejidos Mágicos</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo">
+        <span class="logo-icon">🧶</span>
+        <h1>Tejidos Mágicos</h1>
+      </div>
+      <p class="tagline">Peluches a crochet y amigurumis hechos a mano con amor y dedicación</p>
+    </div>
+
+    <button class="menu-toggle" aria-label="Abrir menú de navegación">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="informacion.html" class="active">Información</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Servicios y Calidad Artesanal</h2>
+      <p>
+        En <strong>Tejidos Mágicos</strong> nos especializamos en la confección de peluches amigurumi tejidos a mano. Utilizamos hilaza 100% algodón y rellenos sintéticos lavables e hipoalergénicos.
+      </p>
+
+      <h3>Lo que ofrecemos:</h3>
+      <ul class="services-list">
+        <li>Peluches amigurumi en stock e inventario listo para entregar</li>
+        <li>Personalización de colores, tamaños y accesorios a pedido</li>
+        <li>Diseño de personajes de caricaturas, mascotas y figuras temáticas</li>
+        <li>Empaque especial de regalo listo para entregar</li>
+      </ul>
+    </section>
+
+    <section id="menu" class="card">
+      <h2>Catálogo de Peluches</h2>
+      <p>Haz clic en <strong>"Ver detalle"</strong> para ampliar o en <strong>"+ Añadir"</strong> para agregar al pedido:</p>
+
+      <!-- Componente reactivo con Vue 3 para filtrar por categoría y buscar en vivo -->
+      <section id="vue-filtro-catalogo" class="mb-4 p-3 rounded border bg-light" aria-label="Filtro reactivo de productos">
+        <div class="row g-3 align-items-center">
+          <div class="col-12 col-md-6">
+            <label for="buscador-vue" class="form-label fw-bold mb-1">Buscar peluche</label>
+            <input
+              id="buscador-vue"
+              type="text"
+              class="form-control"
+              v-model="busqueda"
+              placeholder="Ej. abejita, conejito, snoopy..."
+            />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <span class="d-block form-label fw-bold mb-1">Filtrar por categoría</span>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                v-for="cat in categoriasDisponibles"
+                :key="cat"
+                type="button"
+                class="btn btn-sm"
+                :class="categoriaSeleccionada === cat ? 'btn-dark' : 'btn-outline-secondary'"
+                @click="seleccionarCategoria(cat)"
+              >
+                {{ cat }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small">
+          <span v-if="cargando">Cargando filtros desde el catálogo...</span>
+          <span v-else>
+            Mostrando <strong>{{ productosFiltrados.length }}</strong> de <strong>{{ productos.length }}</strong> productos
+          </span>
+
+          <button
+            v-if="categoriaSeleccionada !== 'Todas' || busqueda.trim() !== ''"
+            type="button"
+            class="btn btn-link btn-sm p-0 text-decoration-none"
+            @click="limpiarFiltros"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      </section>
+
+      <div id="catalogo-container" class="row g-4"></div>
+    </section>
+
+    <section class="card">
+      <h2>🛒 Tu Pedido Seleccionado</h2>
+      
+      <div id="carrito-vacio" style="color: #666; font-style: italic;">
+        No has agregado ningún peluche al pedido todavía.
+      </div>
+
+      <div id="tabla-carrito-container" style="display: none; overflow-x: auto; margin-top: 1rem;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid #f3d5c8; color: #2d2221;">
+              <th style="padding: 0.8rem;">Producto</th>
+              <th style="padding: 0.8rem;">Precio Unit.</th>
+              <th style="padding: 0.8rem;">Cantidad</th>
+              <th style="padding: 0.8rem;">Subtotal</th>
+              <th style="padding: 0.8rem;">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="items-carrito"></tbody>
+        </table>
+
+        <div class="contact-info" style="margin-top: 1.5rem;">
+          <div style="font-size: 1.1rem; color: #2d2221;">
+            Subtotal General: <strong id="subtotal-general">$0.00</strong>
+          </div>
+          <div id="descuento-info" style="color: #2e7d32; font-size: 0.95rem; margin: 0.2rem 0;"></div>
+          <div style="font-size: 1.3rem; color: #834d3d; font-weight: bold; margin-top: 0.5rem;">
+            Total Final: <span id="total-final">$0.00</span>
+          </div>
+
+          <button id="btn-vaciar" type="button" style="background-color: #757575; border: none; color: white; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; margin-top: 1rem;">
+            Vaciar Pedido
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Tejidos Mágicos. Todos los derechos reservados.</p>
+      <p>Contacto: pedidos@tejidosmagicos.com | WhatsApp: +507 6000-0000</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="modalProductoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalProductoLabel">Detalle del producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="modalProductoImg" src="" alt="" class="img-fluid rounded mb-3" style="max-height: 240px; object-fit: cover;">
+          <p id="modalProductoDesc" class="mb-2"></p>
+          <p id="modalProductoPrecio" class="fw-bold mb-0" style="color: #e07a5f;"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/jquery.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce la historia, visión y artesanos detrás de Tejidos Mágicos.">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Nosotros | Tejidos Mágicos</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo">
+        <span class="logo-icon">🧶</span>
+        <h1>Tejidos Mágicos</h1>
+      </div>
+      <p class="tagline">Peluches a crochet y amigurumis hechos a mano con amor y dedicación</p>
+    </div>
+
+    <!-- Botón desplegable -->
+    <button class="menu-toggle" aria-label="Abrir menú de navegación">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="informacion.html">Información</a></li>
+        <li><a href="nosotros.html" class="active">Nosotros</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">Nuestra Esencia</span>
+      <h2>Nuestra Historia</h2>
+      <p>
+        <strong>Tejidos Mágicos</strong> nació como un pequeño emprendimiento familiar motivado por la pasión hacia el arte del crochet. Lo que comenzó como un pasatiempo confeccionando detalles para seres queridos se convirtió rápidamente en un proyecto dedicado a llevar sonrisas y ternura a cientos de hogares.
+      </p>
+
+      <div class="hero-image-container">
+        <img src="img/nosotros_foto.jpg" alt="Proceso de tejido artesanal a crochet" class="hero-img">
+      </div>
+
+      <!-- SECCIÓN DEL VÍDEO -->
+      <div style="margin-top: 2rem; text-align: center; background-color: #fdf8f5; padding: 1.8rem; border-radius: 16px; border: 1px dashed var(--accent-color);">
+        <h3>Nuestro Taller y Proceso</h3>
+        <p style="margin-bottom: 1.2rem;">Conoce un poco de cómo tejemos cada amigurumi con amor y dedicación.</p>
+        
+        <div style="margin: 1rem 0; display: flex; justify-content: center;">
+          <video id="videoTejido" width="100%" controls style="max-width: 750px; width: 100%; border-radius: 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); background-color: #000;">
+            <source src="video/tejido.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de vídeos.
+          </video>
+        </div>
+
+        <button id="btnVideo" type="button" style="background-color: var(--accent-color); color: #ffffff; border: none; padding: 0.8rem 1.8rem; font-size: 1rem; font-weight: 700; border-radius: 25px; cursor: pointer; margin-top: 0.5rem;">
+          ▶ Reproducir / Pausar Vídeo
+        </button>
+      </div>
+
+      <!-- MISIÓN Y VISIÓN -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem;">
+        <div style="background-color: #faf0eb; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0;">🎯 Misión</h3>
+          <p style="font-size: 0.95rem;">
+            Crear piezas artesanales únicas, seguras y de alta calidad que transmitan calidez, fomenten la imaginación de los más pequeños y se conviertan en recuerdos entrañables para toda la vida.
+          </p>
+        </div>
+        <div style="background-color: #faf0eb; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+          <h3 style="margin-top: 0;">👁️ Visión</h3>
+          <p style="font-size: 0.95rem;">
+            Ser un referente nacional en el diseño y elaboración de amigurumis artesanales, promoviendo el valor del trabajo hecho a mano con prácticas sostenibles e insumos de primera calidad.
+          </p>
+        </div>
+      </div>
+
+      <!-- VALORES FUNDAMENTALES -->
+      <h3 style="margin-top: 2.5rem;">Nuestros Valores</h3>
+      <ul class="services-list">
+        <li><strong>Pasión y Detalle:</strong> Ponemos esmero en cada puntada para asegurar acabados impecables y duraderos.</li>
+        <li><strong>Compromiso Ecológico:</strong> Priorizamos hilados naturales y materiales de relleno biodegradables o reciclados.</li>
+        <li><strong>Seguridad Infantil:</strong> Utilizamos ojos de seguridad con traba interna e hilos hipoalergénicos sin sustancias tóxicas.</li>
+        <li><strong>Atención Personalizada:</strong> Escuchamos la idea de cada cliente para transformar sus deseos en peluches únicos.</li>
+      </ul>
+
+      <!-- EL PASO A PASO  -->
+      <h3 style="margin-top: 2.5rem;">¿Cómo Nace tu Amigurumi?</h3>
+      <div class="image-gallery">
+        <div class="img-container" style="padding: 1.2rem; text-align: center;">
+          <span style="font-size: 2.2rem;">🧶</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">1. Selección del Hilo</h4>
+          <p style="font-size: 0.85rem;">Escogemos tonos vibrantes e hilados suaves 100% hipoalergénicos.</p>
+        </div>
+        <div class="img-container" style="padding: 1.2rem; text-align: center;">
+          <span style="font-size: 2.2rem;">✏️</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">2. Diseño de Patrón</h4>
+          <p style="font-size: 0.85rem;">Dibujamos las proporciones y definimos los colores de cada pieza.</p>
+        </div>
+        <div class="img-container" style="padding: 1.2rem; text-align: center;">
+          <span style="font-size: 2.2rem;">🪡</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">3. Tejido a Mano</h4>
+          <p style="font-size: 0.85rem;">Horas de tejido paciente dando forma a cada extremidad y cuerpo.</p>
+        </div>
+        <div class="img-container" style="padding: 1.2rem; text-align: center;">
+          <span style="font-size: 2.2rem;">🎁</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">4. Empaque con Amor</h4>
+          <p style="font-size: 0.85rem;">Ensamblado final, control de calidad y un empaque listo para regalar.</p>
+        </div>
+      </div>
+
+      <!-- NUESTRO EQUIPO -->
+      <h3 style="margin-top: 2.5rem;">Las Manos Detrás del Crochet</h3>
+      <p>Un equipo de artesanas apasionadas que dedican su talento a dar vida a cada creación:</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+        <div style="background-color: #fdf8f5; border: 1px solid var(--border-color); padding: 1.2rem; border-radius: 12px; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">👩‍🎨</div>
+          <h4 style="color: var(--text-dark); margin-bottom: 0.2rem;">María Elena</h4>
+          <p style="font-size: 0.8rem; color: var(--accent-color); font-weight: bold; margin-bottom: 0.5rem;">Fundadora & Master Tejedora</p>
+          <p style="font-size: 0.85rem;">Especialista en amigurumis gigantes y diseños personalizados.</p>
+        </div>
+
+        <div style="background-color: #fdf8f5; border: 1px solid var(--border-color); padding: 1.2rem; border-radius: 12px; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">👩‍💻</div>
+          <h4 style="color: var(--text-dark); margin-bottom: 0.2rem;">Sofia Reyes</h4>
+          <p style="font-size: 0.8rem; color: var(--accent-color); font-weight: bold; margin-bottom: 0.5rem;">Diseñadora de Patrones</p>
+          <p style="font-size: 0.85rem;">Encargada de combinar colores y crear nuevas colecciones fantásticas.</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Tejidos Mágicos. Todos los derechos reservados.</p>
+      <p>Contacto: pedidos@tejidosmagicos.com | WhatsApp: +507 6000-0000</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/jquery.js" defer></script>
+</body>
+</html>

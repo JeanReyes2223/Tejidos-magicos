@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tejidos Mágicos - Tienda artesanal especializada en peluches tejidos a crochet y amigurumis personalizados.">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Inicio | Tejidos Mágicos</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo">
+        <span class="logo-icon">🧶</span>
+        <h1>Tejidos Mágicos</h1>
+      </div>
+      <p class="tagline">Peluches a crochet y amigurumis hechos a mano con amor y dedicación</p>
+    </div>
+
+    <button class="menu-toggle" aria-label="Abrir menú de navegación">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="informacion.html">Información</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">Bienvenido a nuestro taller</span>
+      <h2>Arte e hilo hechos ternura</h2>
+      <p>
+        En <strong>Tejidos Mágicos</strong> nos dedicamos a transformar hilos de alta calidad en compañeros inolvidables. Cada peluche amigurumi está tejido 100% a mano con meticulosa atención al detalle, pasión por la artesanía y diseños llenos de personalidad.
+      </p>
+
+      <div class="hero-image-container">
+        <img src="img/fondo_inicio.jpg" alt="Peluches artesanales tejidos a crochet" class="hero-img">
+      </div>
+
+      <!-- Musica-->
+      <div style="text-align: center; margin: 1.5rem 0; background-color: #faf0eb; padding: 1rem; border-radius: 12px; border: 1px dashed var(--accent-color);">
+        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;">🎵 Ambientación :</p>
+        <audio id="audioFondo" loop><source src="audio/Stitched_Comfort.mp3" type="audio/mpeg"></audio>
+        <button id="btnMusica">🎵 Activar Música de Fondo</button>
+      </div>
+
+      <!-- Por qué elegirnos -->
+      <h3>¿Por qué elegir un Amigurumi Artesanal?</h3>
+      <p>Nuestras creaciones son mucho más que simples juguetes; son piezas únicas elaboradas para acompañarte en tus momentos más especiales:</p>
+      
+      <ul class="services-list">
+        <li><strong>Diseños Únicos y Personalizados:</strong> Creamos personajes a la medida de tus ideas, regalos inolvidables para eventos o recuerdos especiales.</li>
+        <li><strong>Materiales Premium e Hipoalergénicos:</strong> Seleccionamos hilos de algodón suaves y resistentes, ideales para la piel delicada de los bebés.</li>
+        <li><strong>Confección 100% A Mano:</strong> Cada puntada lleva la dedicación, paciencia y amor de nuestras artesanas locales.</li>
+        <li><strong>Regalos Duraderos:</strong> Elaborados con costuras reforzadas para resistir abrazos, juegos y el paso del tiempo.</li>
+      </ul>
+
+      <!-- Sección Informativa -->
+      <h3>Nuestras Colecciones Destacadas</h3>
+      <div class="image-gallery">
+        <div class="img-container" style="padding: 1rem; text-align: center;">
+          <span style="font-size: 2.5rem;">🧸</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">Animales Clásicos</h4>
+          <p style="font-size: 0.85rem;">Ositos, conejos y gatitos tejidos con texturas ultra suaves.</p>
+        </div>
+        <div class="img-container" style="padding: 1rem; text-align: center;">
+          <span style="font-size: 2.5rem;">🦄</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">Fantasía y Mágicos</h4>
+          <p style="font-size: 0.85rem;">Unicornios, dragones y criaturas fantásticas llenas de color.</p>
+        </div>
+        <div class="img-container" style="padding: 1rem; text-align: center;">
+          <span style="font-size: 2.5rem;">🌸</span>
+          <h4 style="margin: 0.5rem 0; color: var(--text-dark);">Detalles y Llaveros</h4>
+          <p style="font-size: 0.85rem;">Pequeños accesorios amigurumi perfectos para recuerdos o coleccionar.</p>
+        </div>
+      </div>
+
+      <!-- Canvas  -->
+      <div style="display: flex; justify-content: center; margin: 2rem 0 1rem 0;">
+        <canvas id="selloCanvas" width="180" height="180"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Tejidos Mágicos. Todos los derechos reservados.</p>
+      <p>Contacto: pedidos@tejidosmagicos.com | WhatsApp: +507 6000-0000</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/jquery.js" defer></script>
+</body>
+</html>
